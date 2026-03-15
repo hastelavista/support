@@ -1,0 +1,40 @@
+﻿if @Id > 0 
+
+Begin
+	DECLARE @OldTaskStatus INT;
+
+	SELECT @OldTaskStatus = TaskStatus FROM dbo.UpdateTasks WHERE Id = @Id;
+
+	Update dbo.UpdateTasks
+Set
+	Miti = @miti,
+    Task = @Task,
+	TaskStatus = @TaskStatus,
+	SupportReqBy = @SupportReqBy,
+	ModifiedBy = @CreatedBy,
+	ModifiedDate = getdate()	
+ where  Id =  @Id
+
+ IF ISNULL(@OldTaskStatus, -1) <> ISNULL(@TaskStatus, -1)
+    BEGIN
+        INSERT INTO dbo.TaskStatusFlow (UpdateTasksId, TaskStatusId, UserId)
+        VALUES (@Id, @TaskStatus, @CreatedBy);
+    END
+END
+	
+Else 
+
+Begin 
+
+	Insert into   dbo.UpdateTasks 
+	      (SoftwareUserId,SoftwareId,Miti,SupportReqBy,CreatedBy,Task,TaskStatus)
+	values(@SoftwareUserId,@SoftwareId,@Miti,@SupportReqBy,@CreatedBy,@Task,@TaskStatus)
+
+	SET @id = SCOPE_IDENTITY()
+
+	INSERT INTO dbo.TaskStatusFlow (UpdateTasksId, TaskStatusId, UserId)
+    VALUES (@Id, @TaskStatus, @CreatedBy);
+
+End
+
+SELECT  @Id as Id 

@@ -1,0 +1,3 @@
+﻿update Setup.[FiscalYear] set IsActive = 0
+
+Update Setup.FiscalYear set IsActive = 1 where Id = @id

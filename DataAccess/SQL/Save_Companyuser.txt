@@ -1,0 +1,17 @@
+﻿if @Id > 0 
+Begin
+	Update dbo.SoftwareUser set
+	ProvinceId =@provinceId,
+    DistrictId   =@DistrictId,
+	LocalBodyId =@LocalBodyId,
+	SoftwareId =@SoftwareId
+	where  Id =  @Id
+End 
+Else 
+Begin 
+	Insert into   dbo.SoftwareUser (ProvinceId,DistrictId,LocalBodyId,SoftwareId,CreatedBy)
+	values(@provinceId,@DistrictId,@LocalBodyId,@SoftwareId,@CreatedBy)
+	SET @id = SCOPE_IDENTITY()
+End
+
+SELECT  @Id as Id

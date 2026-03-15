@@ -1,0 +1,52 @@
+﻿  BEGIN TRY
+    BEGIN TRANSACTION;
+
+  DECLARE @LocalBodyId INT;
+  DECLARE @SoftwareUserId INT;
+
+  If (@Id = 0)
+      Begin
+            INSERT INTO [Setup].[LocalBody] 
+                   ( DistrictId, Name, NameNp, IsNotLocalBody)
+                VALUES ( @DistrictId, @SoftwareUserName, @SoftwareUserNameNp, 1);
+
+        SET @LocalBodyId = SCOPE_IDENTITY();
+
+            INSERT INTO [dbo].[SoftwareUser] 
+                   ( ProvinceId, DistrictId, LocalBodyId, SoftwareId, CreatedBy, CreatedDate )
+            VALUES ( @ProvinceId, @DistrictId, @LocalBodyId, @SoftwareId, @CreatedBy, GETDATE() );
+
+        SET @SoftwareUserId = SCOPE_IDENTITY();
+
+      END
+
+  ELSE
+
+      Begin
+       SELECT @LocalBodyId = LocalBodyId
+                         FROM [dbo].[SoftwareUser]
+                                            WHERE Id = @Id;
+
+         Update [Setup].[LocalBody] 
+            set DistrictId = @DistrictId,  Name = @SoftwareUserName,
+               NameNp = @SoftwareUserNameNp, IsNotLocalBody = 1
+               WHERE Id = @LocalBodyId;
+
+         UPDATE [dbo].[SoftwareUser]            
+            SET ProvinceId   = @ProvinceId, DistrictId   = @DistrictId,  LocalBodyId  = @LocalBodyId,
+               SoftwareId   = @SoftwareId, ModifiedBy   = @CreatedBy,  ModifiedDate = GETDATE()
+               WHERE Id = @Id;
+
+        SET @SoftwareUserId = @Id;
+    END
+    
+  SELECT @LocalBodyId AS LocalBodyId, @SoftwareUserId AS SoftwareUserId;
+
+  COMMIT; 
+END TRY
+BEGIN CATCH
+    ROLLBACK; 
+    THROW;
+END CATCH;
+
+

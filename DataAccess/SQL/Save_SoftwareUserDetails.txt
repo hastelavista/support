@@ -1,0 +1,19 @@
+﻿if @Id > 0 
+Begin
+	Update dbo.CustomerSupportList 
+Set
+	Miti =@miti,
+    Remarks   =@Remarks,
+	IsTransaction = @IsTransaction,
+	SupportReqBy =@SupportReqBy,
+	ModifiedDate = getdate()
+	where  Id =  @Id
+End 
+Else 
+Begin 
+	Insert into   dbo.CustomerSupportList (SoftwareUserId,SoftwareId,Miti,SupportReqBy,CreatedBy,Remarks,IsTransaction)
+	values(@SoftwareUserId,@SoftwareId,@Miti,@SupportReqBy,@CreatedBy,@Remarks,@IsTransaction)
+	SET @id = SCOPE_IDENTITY()
+End
+
+SELECT  @Id as Id

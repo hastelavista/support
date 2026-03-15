@@ -1,0 +1,18 @@
+﻿SELECT 
+    CSL.Id,
+    CSL.Miti,
+	lb.NameNp as SoftwareUserName,
+    sn.SoftwareName, sn.SoftwareNameNp,
+    CSL.Remarks,
+    CSL.SupportReqBy,
+    U.Username AS CreatedByName
+FROM [dbo].[CustomerSupportList] CSL
+LEFT JOIN [dbo].[User] U ON CSL.CreatedBy = U.Id
+LEFT JOIN [dbo].[SoftwareUser] SU on CSL.SoftwareUserId = SU.Id
+LEFT JOIN [dbo].[SoftwareName] sn on CSL.SoftwareId = sn.Id
+LEFT JOIN [Setup].[LocalBody] lb on lb.Id = SU.LocalBodyId
+WHERE 
+    CSL.IsDeleted = 0
+    AND CSL.Miti BETWEEN @mitiFrom AND @mitiTo
+    AND (@userId = 0 OR CSL.CreatedBy = @userId)
+ORDER BY CSL.Miti DESC

@@ -1,0 +1,22 @@
+﻿SELECT ut.Id
+      ,ut.SoftwareUserId, lb.NameNp as SoftwareUserName
+      ,ut.SoftwareId, sn.SoftwareNameNp as SoftwareName
+      ,ut.Miti
+      ,ut.Task
+      ,ut.TaskStatus, ts.Status
+      ,ut.SupportReqBy
+      ,ut.CreatedBy
+	  ,ut.CreatedDate
+FROM [dbo].[UpdateTasks] ut
+left join dbo.SoftwareName sn on sn.Id = ut.SoftwareId
+left join dbo.SoftwareUser su on su.Id = ut.SoftwareUserId
+left join setup.LocalBody lb on lb.Id = su.LocalBodyId
+left join dbo.TaskStatus ts on ts.Id = ut.TaskStatus
+
+WHERE ut.IsDeleted = 0
+
+AND ut.CreatedBy = @userId
+
+AND CAST(ut.CreatedDate AS DATE) = CAST(GETDATE() AS DATE)
+
+Order by ut.CreatedDate desc;

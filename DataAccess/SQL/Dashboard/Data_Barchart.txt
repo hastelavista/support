@@ -1,0 +1,28 @@
+﻿DECLARE @IsAdmin BIT;
+
+SELECT @IsAdmin = IsAdmin FROM [User] WHERE Id = @UserId;
+
+SELECT 
+    ISNULL(cs.CreatedBy, ut.CreatedBy) AS CreatedBy,
+    ISNULL(u1.Name, u2.Name) AS Name,
+    ISNULL(TippaniCount, 0) AS EntryCountofTippani,
+    ISNULL(UpdateCount, 0) AS EntryCountofUpdates
+FROM
+    (
+        SELECT CreatedBy, COUNT(*) AS TippaniCount 
+        FROM CustomerSupportList 
+        WHERE IsDeleted = 0
+        AND (@IsAdmin = 1 OR CreatedBy = @UserId)
+        GROUP BY CreatedBy
+    ) cs
+FULL OUTER JOIN
+    (
+        SELECT CreatedBy, COUNT(*) AS UpdateCount 
+        FROM UpdateTasks 
+        WHERE IsDeleted = 0
+        AND (@IsAdmin = 1 OR CreatedBy = @UserId)
+        GROUP BY CreatedBy
+    ) ut
+    ON cs.CreatedBy = ut.CreatedBy
+LEFT JOIN [User] u1 ON u1.Id = cs.CreatedBy
+LEFT JOIN [User] u2 ON u2.Id = ut.CreatedBy

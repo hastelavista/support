@@ -1,0 +1,153 @@
+﻿<!--<rptprintbutton></rptprintbutton>
+<br />
+<br />
+
+<form id="form" class="form-inline-search">
+
+    <div class="form-group col-2">
+        <label for="mitiFrom" class="control-label">मिति देखि</label>
+        <input type="text" class="form-control miti" name="mitiFrom" id="mitiFrom" placeholder="मिति देखि" />
+    </div>
+    <div class="form-group col-2">
+        <label for="mitiTo" class="control-label">मिति सम्म</label>
+        <input type="text" class="form-control miti" name="mitiTo" id="mitiTo" placeholder="मिति सम्म" />
+    </div>
+
+    <div class="form-group col-2">
+        <label for="mitiTo" class="control-label">कर्मचारी</label>
+        <select class="form-control" name="userId" id="userId" ng-model="selectedUsers" ng-init="selectedUsers='0'">
+            <option value="0">-- सबै --</option>
+            <option ng-repeat="u in Users" value="{{u.id}}">{{u.name}}</option>
+        </select>
+    </div>
+
+    <div class="form-group col-2">
+        <button type="submit" id="btnSearch" value="खोज्नुहोस्" class="btn btn-primary" style="margin-top:25px;">
+            <i class="fa fa-search"></i> खोज्नुहोस्
+        </button>
+    </div>
+</form>-->
+<!--<div class="mr-4 ml-4">
+    <div class="report my-report">
+        <div class="row">
+            <table class="table table-sm table-bordered table-hover">
+                <thead class="table-secondary">
+                    <tr class="text-center">
+                        <th style="width:12ch !important;">क्र.स</th>
+                        <th style="width:15ch !important;">मिति</th>
+                        <th style="width:auto !important;">टिप्पणीहरू</th>
+                        <th style="width:27ch !important;">सम्पर्क गर्ने व्यक्ति</th>
+                        <th style="width:27ch !important;">कार्य गर्ने व्यक्ति</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="(key, item) in detail">
+                        <td class="text-center" style="width:12ch !important;">{{ key + 1}}</td>
+                        <td class="text-center" style="width:15ch !important;" ng-bind="item.miti"></td>
+                        <td class="text-left" style="width:auto !important;" ng-bind="item.remarks"></td>
+                        <td class="text-center" style="width:27ch !important;" ng-bind="item.supportReqBy"></td>
+                        <td class="text-center" style="width:27ch !important;" ng-bind="item.createdByName"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>-->
+
+
+<!--<rptprintbutton></rptprintbutton>
+<form id="form" class="form-inline-search">
+
+    <div class="form-group col-2">
+        <label for="mitiFrom" class="control-label">मिति देखि</label>
+        <input type="text" class="form-control miti" name="mitiFrom" id="mitiFrom" placeholder="मिति देखि" />
+    </div>
+    <div class="form-group col-2">
+        <label for="mitiTo" class="control-label">मिति सम्म</label>
+        <input type="text" class="form-control miti" name="mitiTo" id="mitiTo" placeholder="मिति सम्म" />
+    </div>
+
+    <div class="form-group col-2">
+        <label for="mitiTo" class="control-label">कर्मचारी</label>
+        <select class="form-control" name="userId" id="userId" ng-model="selectedUsers" ng-init="selectedUsers='0'">
+            <option value="0">-- सबै --</option>
+            <option ng-repeat="u in Users" value="{{u.id}}">{{u.name}}</option>
+        </select>
+    </div>
+
+    <div class="form-group col-2">
+        <button type="submit" id="btnSearch" value="खोज्नुहोस्" class="btn btn-primary" style="margin-top:25px;">
+            <i class="fa fa-search"></i> खोज्नुहोस्
+        </button>
+    </div>
+</form>
+<br />
+
+<div class="mr-4 ml-4">
+    <div class="report">
+        <div class="row">
+            <table class="table table-sm table-bordered table-hover">
+                <thead class="table-secondary" style="font-size:12px;">
+                    <tr>
+                        <th rowspan="2" style="text-align: center; width: 0.5cm">क्र.स</th>
+                        <th rowspan="2" style="text-align:center;width:1cm">मिति</th>
+                        <th rowspan="2" style="text-align:center;width:10cm">टिप्पणीहरू</th>
+                        <th style="text-align:center;width:1cm">सम्पर्क गर्ने व्यक्ति</th>
+                        <th rowspan="2" style="text-align:center;width:1.5cm">कार्य गर्ने व्यक्ति</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="(key, item) in detail" style="font-size:11px;">
+                        <td>{{ key + 1}}</td>
+                        <td ng-bind="item.miti"></td>
+                        <td ng-bind="item.remarks"></td>
+                        <td ng-bind="item.supportReqBy"></td>
+                        <td ng-bind="item.createdByName"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>-->
+
+
+<rptprintbutton></rptprintbutton>
+<br />
+<br />
+
+
+<div class="d-flex align-items-end gap-2 flex-wrap mb-3" id="formWrapper">
+    <div id="form" dx-form="form"></div>
+</div>
+
+<div dx-data-grid="dataGridOptions" dx-item-alias="item"></div>
+
+<div class="report d-none d-print-block">
+    <div class="row">
+        <table class="table table-sm table-bordered table-hover">
+            <thead class="table-secondary" style="font-size:12px;">
+                <tr>
+                    <th style="text-align: center; width: 0.5cm">क्र.स</th>
+                    <th style="text-align:center;width:1.8cm">मिति</th>
+                    <th style="text-align:center;width:3cm">उपयोगकर्ता</th>
+                    <th style="text-align:center;width:2.7cm">सफ्टवेयर</th>
+                    <th style="text-align:center;width:10cm">टिप्पणी</th>
+                    <th style="text-align:center;width:1cm">सम्पर्क गर्ने व्यक्ति</th>
+                    <th style="text-align:center;width:1.5cm">कार्य गर्ने व्यक्ति</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="(key, item) in detail" style="font-size:11px;">
+                    <td>{{ key + 1 }}</td>
+                    <td>{{ item.miti }}</td>
+                    <td>{{ item.softwareUserName }}</td>
+                    <td>{{ item.softwareNameNp }}</td>
+                    <td>{{ item.remarks }}</td>
+                    <td>{{ item.supportReqBy }}</td>
+                    <td>{{ item.createdByName }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+

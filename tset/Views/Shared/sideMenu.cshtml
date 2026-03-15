@@ -1,0 +1,116 @@
+﻿@using Helper
+@{
+    var currentUser = SessionData.CurrentUser;
+}
+
+<div class="side-content-wrap">
+    <div class="sidebar-left open  rtl-ps-none" data-supress-scroll-x="true" >
+        <ul class="navigation-left" >
+            <li class="nav-item" data-nav="dashboard">
+                <a class="nav-item-hold" href="#">
+                    <i class="nav-icon fa fa-desktop"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            @if (currentUser.PermissionId == 1)
+            {
+            <li class="nav-item" data-item="generalsetup">
+                <a class="nav-item-hold" href="#">
+                    <i class="nav-icon fa fa-user"></i>
+                    <span class="nav-text">सामान्य सेटअप</span>
+                </a>
+                <div class="triangle"></div>
+            </li>
+            }
+            <li class="nav-item" data-nav="Software_Users">
+                <a class="nav-item-hold" href="#!/softwareUser">
+                    <i class="nav-icon fa fa-desktop"></i>
+                    <span class="nav-text">सफ्टवेयर लग</span>
+                </a>
+                <div class="triangle"></div>
+            </li>
+
+            <li class="nav-item" data-item="updates">
+                <a class="nav-item-hold" href="#!/updates">
+                    <i class="nav-icon fas fa-clipboard-list"></i>
+                    <span class="nav-text">अपडेट</span>
+                </a>
+                <div class="triangle"></div>
+            </li>
+
+            <li class="nav-item" data-nav="reports">
+                <a class="nav-item-hold" href="#!/reports">
+                    <i class="nav-icon fas fa-file"></i>
+                    <span class="nav-text">प्रतिवेदन</span>
+                </a>
+                <div class="triangle"></div>
+            </li>
+            
+
+        </ul>
+
+    </div>
+
+    <div class="sidebar-left-secondary rtl-ps-none" data-perfect-scrollbar data-suppress-scroll-x="true">
+        <div class="submenu-area" data-parent="generalsetup">
+            <ul class="childNav" data-parent="generalsetup">
+                <li class="nav-item">
+                    <a href="#!/setup/fiscalyear">
+                        <i class=""></i>
+                        <span class="item-name">Fiscal Year</span>
+                    </a>
+                </li>
+                @if (currentUser.PermissionId == 1)
+                {
+                    <li class="nav-item">
+                        <a href="#!/setup/users">
+                            <i class=""></i>
+                            <span class="item-name">Users</span>
+                        </a>
+                    </li>
+                }
+                <li class="nav-item">
+                    <a href="#!/setup/softwarelist">
+                        <i class=""></i>
+                        <span class="item-name">Software List</span>
+                    </a>
+                </li>
+                <li>
+                    <a>
+                        <i></i>
+                        <span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="submenu-area" data-parent="updates">
+            <ul class="childNav" data-parent="updates">
+                <li class="nav-item">
+                    <a href="#!/updates">
+                        <i class=""></i>
+                        <span class="item-name">अद्यावधिक थप्ने</span>
+                    </a>
+                </li>
+                
+                
+                <li class="nav-item">
+                    <a href="#!/updates/allUpdateTasks">
+                        <i class=""></i>
+                        <span class="item-name">अद्यावधिकको विवरण</span>
+                    </a>
+                </li>
+                <li>
+                    <a>
+                        <i></i>
+                        <span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="sidebar-overlay"></div>
+</div>

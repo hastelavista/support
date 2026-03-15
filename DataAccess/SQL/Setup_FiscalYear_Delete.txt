@@ -1,0 +1,2 @@
+﻿Update Setup.FiscalYear Set IsDeleted = 1
+	where Id = @id

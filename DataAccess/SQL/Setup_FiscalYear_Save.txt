@@ -1,0 +1,25 @@
+﻿If @Id > 0
+Begin
+	Update Setup.FiscalYear Set 
+		Name = @Name, 
+		Alias = @Alias,
+		StartDate = @StartDate,
+		EndDate = @EndDate
+	Where Id = @Id
+End
+Else
+Begin
+	Insert into Setup.FiscalYear (Name, Alias, StartDate, EndDate, IsActive)
+		Values (@Name, @Alias, @StartDate, @EndDate, @IsActive)
+	
+	Set @Id = SCOPE_IDENTITY()
+
+	IF(@IsActive = 1)
+	BEGIN
+		UPDATE Setup.[FiscalYear] set IsActive = 0
+
+		UPDATE Setup.FiscalYear set IsActive = 1 where Id = @Id
+	END
+End
+
+Select @Id as Id

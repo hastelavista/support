@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="SQL\Dashboard\Data_Barchart.txt" />
+    <None Remove="SQL\Dashboard\Get_Today_UpdateTasksAdded.txt" />
+    <None Remove="SQL\Report_User_Get.txt" />
+    <None Remove="SQL\Save_Companyuser.txt" />
+    <None Remove="SQL\Save_SoftwareUserDetails.txt" />
+    <None Remove="SQL\Setup_FiscalYear_Delete.txt" />
+    <None Remove="SQL\Setup_FiscalYear_Get.txt" />
+    <None Remove="SQL\Setup_FiscalYear_Save.txt" />
+    <None Remove="SQL\Setup_FiscalYear_StatusChanged.txt" />
+    <None Remove="SQL\Setup_user_delete.txt" />
+    <None Remove="SQL\Setup_user_get.txt" />
+    <None Remove="SQL\Setup_user_save.txt" />
+    <None Remove="SQL\Updates\Update_Tasks_Get.txt" />
+    <None Remove="SQL\Updates\Update_Task_File_Save.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="SQL\Dashboard\Data_Barchart.txt" />
+    <EmbeddedResource Include="SQL\Dashboard\Get_Today_UpdateTasksAdded.txt" />
+    <EmbeddedResource Include="SQL\Report_User_Get.txt" />
+    <EmbeddedResource Include="SQL\Save_Company_User_By_Name.txt" />
+    <EmbeddedResource Include="SQL\Save_Companyuser.txt" />
+    <EmbeddedResource Include="SQL\Save_SoftwareUserDetails.txt" />
+    <EmbeddedResource Include="SQL\Setup_FiscalYear_Delete.txt" />
+    <EmbeddedResource Include="SQL\Setup_FiscalYear_Get.txt" />
+    <EmbeddedResource Include="SQL\Setup_FiscalYear_Save.txt" />
+    <EmbeddedResource Include="SQL\Setup_FiscalYear_StatusChanged.txt" />
+    <EmbeddedResource Include="SQL\Setup_user_delete.txt" />
+    <EmbeddedResource Include="SQL\Setup_user_get.txt" />
+    <EmbeddedResource Include="SQL\Setup_user_save.txt" />
+    <EmbeddedResource Include="SQL\Updates\Update_Tasks_Get.txt" />
+    <EmbeddedResource Include="SQL\Updates\Update_Tasks_Save.txt" />
+    <EmbeddedResource Include="SQL\Updates\Update_Task_File_Save.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Migration\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Xpo" Version="21.2.15" />
+    <PackageReference Include="Elmah.Io.AspNetCore" Version="3.12.24" />
+    <PackageReference Include="Elmah.Io.Extensions.Logging" Version="3.10.15" />
+    <PackageReference Include="ElmahCore" Version="1.2.7" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="5.0.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.3" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="DateMiti">
+			<HintPath>..\Library\DateMiti.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	
+  <ItemGroup>
+    <ProjectReference Include="..\Helper\Helper.csproj" />
+  </ItemGroup>
+
+</Project>

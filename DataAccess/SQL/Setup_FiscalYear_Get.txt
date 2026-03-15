@@ -1,0 +1,14 @@
+﻿Declare @sql nvarchar(max)  
+
+Set @sql = N'Select * from Setup.FiscalYear
+	where IsDeleted = 0'
+
+If IsNull(@filter, '') <> ''
+	Set @sql = @sql + ' and ' + @filter
+
+
+Set @sql = @sql + ' order by Id
+	offset (@skip) rows
+	fetch next (@take) rows only'
+
+Execute sp_executesql @sql, N'@skip int, @take int', @skip, @take

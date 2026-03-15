@@ -1,0 +1,13 @@
+﻿
+IF EXISTS (SELECT 1 FROM dbo.UpdateTaskFile WHERE UpdateTaskId = @TaskId)
+    UPDATE dbo.UpdateTaskFile
+    SET FileId = @FileId,
+        FilePath = @FilePath,
+        Extension = @Extension
+
+    WHERE UpdateTaskId = @TaskId
+
+ELSE
+
+    INSERT INTO dbo.UpdateTaskFile (UpdateTaskId, FileId, FilePath, Extension)
+    VALUES (@TaskId, @FileId, @FilePath, @Extension)

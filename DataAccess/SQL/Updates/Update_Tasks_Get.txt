@@ -1,0 +1,33 @@
+﻿
+    SELECT  
+        ut.Id,
+        ut.SoftwareUserId,  lb.NameNp as SoftwareUserName,
+        ut.SoftwareId,   sn.SoftwareNameNp,
+        ut.Miti,
+        ut.SupportReqBy,
+        ut.Task,
+        ut.TaskStatus, ts.Status,
+        ut.CreatedBy,
+
+        f.FileId,
+        f.FilePath,
+        f.Extension
+
+    FROM dbo.UpdateTasks ut
+
+    left join dbo.SoftwareUser su on su.id = ut.SoftwareUserId
+    left join setup.LocalBody lb on lb.id = su.LocalBodyId
+    left join dbo.SoftwareName sn on sn.id = ut.SoftwareId
+    left join dbo.TaskStatus ts on ts.id = ut.TaskStatus
+    left join dbo.UpdateTaskFile f on f.UpdateTaskId = ut.Id
+
+    WHERE 
+        ut.IsDeleted = 0
+
+        AND (@mitiFrom IS NULL OR ut.Miti >= @mitiFrom)
+        AND (@mitiTo IS NULL OR ut.Miti <= @mitiTo)        
+        AND (@softwareUserId IS NULL OR ut.SoftwareUserId = @softwareUserId)
+        AND (@taskStatus IS NULL OR ut.TaskStatus = @taskStatus)
+        AND (@userId IS NULL OR ut.CreatedBy = @userId)
+
+    ORDER BY ut.Miti desc
